@@ -1,16 +1,18 @@
 class Solution:
-    def majorityElement(self, nums: list[int]) -> int:
-        m = nums[0]
-        c = 1
+    def majorityElement(self, n: list[int]) -> int:
+        freq = {}
 
-        for i in range(1, len(nums)):
-            if nums[i] == m:
-                c += 1
+        for i in n:
+            if i in freq:
+                freq[i] += 1
             else:
-                c -= 1
+                freq[i] = 1
 
-            if c == 0:
-                m = nums[i]
-                c = 1
+        maximum = 0
+        element = 0
+        for key, value in freq.items():
+            if value > maximum:
+                maximum = value
+                element = key
 
-        return m
+        return element
