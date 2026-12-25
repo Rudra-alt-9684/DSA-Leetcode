@@ -1,7 +1,7 @@
 class Solution:
-    def twoSum(self, n: list[int], t: int) -> list[int]:
-        for i in range(len(n)):
-            for j in range(i+1, len(n)):
-                if n[i] + n[j] == t:
-                    return [i,j]
-        
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+
+        for i in range(len(nums)):
+            for j in range(i + 1, len(nums)):
+                if nums[i] + nums[j] == target:
+                    return [i, j]
